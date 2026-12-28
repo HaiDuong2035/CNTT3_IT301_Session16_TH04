@@ -1,0 +1,97 @@
+
+"""Chương trình menu dòng lệnh thứ tự lên máy bay Vietjet Air."""
+
+from len_may_bay import (
+    make_passengers,
+    check_in,
+    boarding_order,
+    board
+)
+
+
+def show_menu():
+    """In menu chính."""
+    print()
+    print("===== VIETJET AIR - THỨ TỰ LÊN MÁY BAY =====")
+    print("1. Xem thứ tự lên máy bay")
+    print("2. Check-in hành khách")
+    print("3. Mời khách lên máy bay")
+    print("4. Thoát")
+
+
+def main():
+    """Vòng lặp menu chính."""
+    passengers = make_passengers()
+
+    while True:
+        show_menu()
+
+        try:
+            choice = input("Chọn chức năng (1-4): ").strip()
+        except EOFError:
+            break
+
+        # Chức năng 1: Xem thứ tự lên máy bay
+        if choice == "1":
+            ordered = boarding_order(passengers)
+
+            if not ordered:
+                print("Không còn khách chờ")
+            else:
+                for index, passenger in enumerate(ordered, start=1):
+                    ticket, group, seat = passenger
+                    print(
+                        f"{index}. {ticket} | {group} | ghế {seat}"
+                    )
+
+        # Chức năng 2: Check-in
+        elif choice == "2":
+            try:
+                ticket = input("Mã vé: ")
+                group = input(
+                    "Nhóm (Hỗ trợ đặc biệt / SkyBoss / Thường): "
+                )
+                seat = input("Ghế: ")
+
+                result = check_in(
+                    passengers, ticket, group, seat
+                )
+
+                print(f"Đã check-in {result}")
+
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+            except EOFError:
+                break
+
+        # Chức năng 3: Mời khách lên máy bay
+        elif choice == "3":
+            try:
+                k_text = input("Số khách muốn mời: ")
+                invited = board(passengers, k_text)
+
+                print("Mời lên máy bay: " + ", ".join(invited))
+
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+            except EOFError:
+                break
+
+        # Chức năng 4: Thoát
+        elif choice == "4":
+            print(
+                f"Còn {len(passengers)} khách chờ. Tạm biệt!"
+            )
+            break
+
+        # Nhập lựa chọn không hợp lệ
+        else:
+            print(
+                "Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 4."
+            )
+
+
+if __name__ == "__main__":
+    main()
